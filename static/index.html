@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cubing Algorithm Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Alg Manager <small>3x3</small></span>
+    </a>
+    <input id="search" type="search" placeholder="Search cases, algorithms, tags…" autocomplete="off">
+  </header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main id="main"><p class="muted">Loading…</p></main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/cube.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
