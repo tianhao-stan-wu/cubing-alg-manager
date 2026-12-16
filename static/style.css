@@ -208,3 +208,8 @@ table.preview tr.invalid { opacity: .6; }
 .pill.link { color: var(--text); font-size: 13px; padding: 2px 10px; }
 .pill.link:hover { background: var(--accent-2); text-decoration: none; }
 @media print { .no-main { display: none; } }
+
+/* read-only website */
+.topbar-link { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.topbar-link:hover { color: var(--text); }
+.read-only .alg-row .star { cursor: default; }

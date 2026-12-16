@@ -1,0 +1,2427 @@
+{
+ "format": "cubing-alg-manager",
+ "version": 1,
+ "sets": [
+  {
+   "id": "f2l",
+   "name": "F2L",
+   "diagram": "f2l"
+  },
+  {
+   "id": "af2l",
+   "name": "Advanced F2L",
+   "diagram": "f2l"
+  },
+  {
+   "id": "4sf2l",
+   "name": "Four-Sided F2L",
+   "diagram": "f2l"
+  },
+  {
+   "id": "zbll",
+   "name": "ZBLL",
+   "diagram": "ll"
+  },
+  {
+   "id": "oll",
+   "name": "OLL",
+   "diagram": "oll"
+  },
+  {
+   "id": "pll",
+   "name": "PLL",
+   "diagram": "ll"
+  }
+ ],
+ "cases": [
+  {
+   "id": "f48daf3cec2a",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 1",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "bdeb135d6465",
+     "alg": "(R U'2) (R'2 F R F') U2 (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 1
+  },
+  {
+   "id": "5a115b1f3254",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 2",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "651c124153b8",
+     "alg": "F (R U R' U') F' f (R U R' U') f'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 2
+  },
+  {
+   "id": "1c0a93712951",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 3",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "5b15269b3393",
+     "alg": "f (R U R' U') f' U' F (R U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 3
+  },
+  {
+   "id": "f07b7643b058",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 4",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b6961e09603b",
+     "alg": "f (R U R' U') f' U F (R U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 4
+  },
+  {
+   "id": "ceaa09d3b369",
+   "set": "oll",
+   "group": "Square",
+   "name": "OLL 5",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "e5aa36a4e54c",
+     "alg": "(r' U2) (R U R' U) r",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 5
+  },
+  {
+   "id": "b4d7da9faa10",
+   "set": "oll",
+   "group": "Square",
+   "name": "OLL 6",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "5c7fc5104671",
+     "alg": "(r U'2) (R' U' R U' r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 6
+  },
+  {
+   "id": "b26ca88ac31d",
+   "set": "oll",
+   "group": "Small lightning bolt",
+   "name": "OLL 7",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "605f1dd9ca7d",
+     "alg": "(r U R' U) (R U'2 r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 7
+  },
+  {
+   "id": "4e50bb1c3124",
+   "set": "oll",
+   "group": "Small lightning bolt",
+   "name": "OLL 8",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fc70020903b0",
+     "alg": "(r' U' R U') (R' U2 r)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 8
+  },
+  {
+   "id": "abb132f3ea24",
+   "set": "oll",
+   "group": "Fish",
+   "name": "OLL 9",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "da2ae08ef66b",
+     "alg": "(R U R' U') (R' F) (R2 U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 9
+  },
+  {
+   "id": "3ad7e61cca41",
+   "set": "oll",
+   "group": "Fish",
+   "name": "OLL 10",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "650bec976415",
+     "alg": "(R U R' U) (R' F R F') (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 10
+  },
+  {
+   "id": "8c58e4f66905",
+   "set": "oll",
+   "group": "Small lightning bolt",
+   "name": "OLL 11",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "20e413b64ab7",
+     "alg": "(r' R2 U R' U) (R U'2 R' U) M'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 11
+  },
+  {
+   "id": "4f2e36530f85",
+   "set": "oll",
+   "group": "Small lightning bolt",
+   "name": "OLL 12",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "0a15911a06c1",
+     "alg": "M' (R' U' R U') (R' U2 R U') M",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 12
+  },
+  {
+   "id": "70f29de9aefb",
+   "set": "oll",
+   "group": "Knight move",
+   "name": "OLL 13",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "93de8367257d",
+     "alg": "y2 (F U R U') (R'2 F' R U) (R U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 13
+  },
+  {
+   "id": "df9904c91eec",
+   "set": "oll",
+   "group": "Knight move",
+   "name": "OLL 14",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "5d66ed59f13e",
+     "alg": "(r U R' U') (r' F) (R2 U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 14
+  },
+  {
+   "id": "3803b6f75ebc",
+   "set": "oll",
+   "group": "Knight move",
+   "name": "OLL 15",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "31b489bfd1d6",
+     "alg": "(r' U' r) (R' U' R U) (r' U r)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 15
+  },
+  {
+   "id": "1c653b7b5568",
+   "set": "oll",
+   "group": "Knight move",
+   "name": "OLL 16",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d3da339b04c3",
+     "alg": "(r U r') (R U R' U') (r U' r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 16
+  },
+  {
+   "id": "8b66b4d104e9",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 17",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fd1aa0a62cb8",
+     "alg": "(R U R' U) (R' F R F') U'2 (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 17
+  },
+  {
+   "id": "b1b7acd5750c",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 18",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "51adda6f1f0f",
+     "alg": "y (R U'2) (R'2 F R F') U'2 M' (U R U' r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 18
+  },
+  {
+   "id": "dab5659cd932",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 19",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "a9af8a277bff",
+     "alg": "(r' R U) (R U R' U' r) (R'2 F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 19
+  },
+  {
+   "id": "f96265bdb1e4",
+   "set": "oll",
+   "group": "Dot",
+   "name": "OLL 20",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "5b565a23f6cd",
+     "alg": "(r U R' U') M'2 U (R U' R' U') M'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 20
+  },
+  {
+   "id": "29946f0b998c",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 21",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "3cd0a6e02d88",
+     "alg": "y' (R U R' U) (R U' R' U) (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:44:46"
+    },
+    {
+     "id": "aad72d52a1da",
+     "alg": "(R U'2) (R' U' R U R' U') (R U' R')",
+     "main": false,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 21
+  },
+  {
+   "id": "8afd32e65566",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 22",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "0d3f65a1cc7d",
+     "alg": "(R U'2) (R'2 U') (R2 U') (R'2 U'2) R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 22
+  },
+  {
+   "id": "ca9db39c9ba0",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 23",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "7133de6c8fda",
+     "alg": "(R2 D') (R U'2 R' D) (R U'2 R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 23
+  },
+  {
+   "id": "8f1a770005b7",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 24",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "e76f10d06bd9",
+     "alg": "(r U R' U') (r' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 24
+  },
+  {
+   "id": "9969fe52a4a6",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 25",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "61c18c51d632",
+     "alg": "F' (r U R' U') (r' F R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 25
+  },
+  {
+   "id": "b1318dca7dd8",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 26",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d647a4d89022",
+     "alg": "(R U'2) (R' U' R U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 26
+  },
+  {
+   "id": "1c6708461213",
+   "set": "oll",
+   "group": "Cross (OCLL)",
+   "name": "OLL 27",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c0b4b6f786b1",
+     "alg": "(R U R' U) (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 27
+  },
+  {
+   "id": "bb7ccd0db6f2",
+   "set": "oll",
+   "group": "Corners oriented",
+   "name": "OLL 28",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "7c83b96df024",
+     "alg": "(r U R' U') (r' R U) (R U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 28
+  },
+  {
+   "id": "eba8ef5cf076",
+   "set": "oll",
+   "group": "Awkward",
+   "name": "OLL 29",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "553fe27cff4e",
+     "alg": "y2 (R U'2) (R'2 F R F') (R U' R' U) (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 29
+  },
+  {
+   "id": "c548a0ee5c13",
+   "set": "oll",
+   "group": "Awkward",
+   "name": "OLL 30",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "8a5dd47f3cd0",
+     "alg": "y' (r' D' r U') (r' D r2 U') (r' U r U r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 30
+  },
+  {
+   "id": "821da7a27ddf",
+   "set": "oll",
+   "group": "P shapes",
+   "name": "OLL 31",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d24c4c0ef761",
+     "alg": "y2 (R' U' F) (U R U' R') (F' R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 31
+  },
+  {
+   "id": "3af52fbb9ab8",
+   "set": "oll",
+   "group": "P shapes",
+   "name": "OLL 32",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fed8db8ef216",
+     "alg": "S (R U R' U') (R' F R f')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 32
+  },
+  {
+   "id": "fc76bcf06979",
+   "set": "oll",
+   "group": "T shapes",
+   "name": "OLL 33",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c4d7f0fc9fef",
+     "alg": "(R U R' U') (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 33
+  },
+  {
+   "id": "f8f4926a8157",
+   "set": "oll",
+   "group": "C shapes",
+   "name": "OLL 34",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "920bb4758d58",
+     "alg": "(R U R2 U') (R' F) (R U R U' F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 34
+  },
+  {
+   "id": "0f074f15fd71",
+   "set": "oll",
+   "group": "Fish",
+   "name": "OLL 35",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "027611e5b412",
+     "alg": "(R U'2) (R'2 F R F') (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 35
+  },
+  {
+   "id": "a0c1e279bf7a",
+   "set": "oll",
+   "group": "W shapes",
+   "name": "OLL 36",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "4817c7eb9c9d",
+     "alg": "y2 (R U R' F') (R U R' U') (R' F R U') (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 36
+  },
+  {
+   "id": "d89554ecbf56",
+   "set": "oll",
+   "group": "Fish",
+   "name": "OLL 37",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "ed95b04e766f",
+     "alg": "(F R' F' R) (U R U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 37
+  },
+  {
+   "id": "8acde0706983",
+   "set": "oll",
+   "group": "W shapes",
+   "name": "OLL 38",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "61d1fabbb65e",
+     "alg": "(R U R' U) (R U' R' U') (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 38
+  },
+  {
+   "id": "c1d1ae10a046",
+   "set": "oll",
+   "group": "Big lightning bolt",
+   "name": "OLL 39",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "22b64ca343c0",
+     "alg": "f' (r U r' U') (r' F r S)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 39
+  },
+  {
+   "id": "39e3dd001c34",
+   "set": "oll",
+   "group": "Big lightning bolt",
+   "name": "OLL 40",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "edf69e0ca0b3",
+     "alg": "(R' F) (R U R' U') F' (U R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 40
+  },
+  {
+   "id": "d77d26a74299",
+   "set": "oll",
+   "group": "Awkward",
+   "name": "OLL 41",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "dea9b7a4a10c",
+     "alg": "(R U R' U) (R U'2 R') F (R U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 41
+  },
+  {
+   "id": "760e8d5d3600",
+   "set": "oll",
+   "group": "Awkward",
+   "name": "OLL 42",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "476124b812ca",
+     "alg": "(R' U' R U') (R' U2 R) F (R U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 42
+  },
+  {
+   "id": "3cda52a3f9b0",
+   "set": "oll",
+   "group": "P shapes",
+   "name": "OLL 43",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "321356d9ce47",
+     "alg": "y R' (U' F' U F) R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 43
+  },
+  {
+   "id": "2aace66f93ff",
+   "set": "oll",
+   "group": "P shapes",
+   "name": "OLL 44",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "9a5e31abc5e8",
+     "alg": "f (R U R' U') f'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 44
+  },
+  {
+   "id": "745be901b1c3",
+   "set": "oll",
+   "group": "T shapes",
+   "name": "OLL 45",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "0b69e705f0ce",
+     "alg": "F (R U R' U') F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 45
+  },
+  {
+   "id": "addec5ffae48",
+   "set": "oll",
+   "group": "C shapes",
+   "name": "OLL 46",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d30a6dbc7bae",
+     "alg": "(R' U') (R' F R F') (U R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 46
+  },
+  {
+   "id": "bbb804465abd",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 47",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "f9e1e5c8d43e",
+     "alg": "y' (F R' F' R) U'2 (R U' R' U) (R U'2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 47
+  },
+  {
+   "id": "b5904921a622",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 48",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "991fa6f7fd58",
+     "alg": "F (R U R' U')2 F'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 48
+  },
+  {
+   "id": "b05b4c0d5ee3",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 49",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c69c3155d878",
+     "alg": "y2 (r U') (r'2 U) (r2 U) (r'2 U') r",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 49
+  },
+  {
+   "id": "52a514b6d5b2",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 50",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "07d7a208d8fc",
+     "alg": "(r' U) (r2 U' r'2 U') (r2 U r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 50
+  },
+  {
+   "id": "1a5041a45910",
+   "set": "oll",
+   "group": "I shapes",
+   "name": "OLL 51",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "11f4049b3ad5",
+     "alg": "f (R U R' U')2 f'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 51
+  },
+  {
+   "id": "d8f6e3001806",
+   "set": "oll",
+   "group": "I shapes",
+   "name": "OLL 52",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c41c67b510cb",
+     "alg": "(R' F' U' F) (U' R U R') (U R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 52
+  },
+  {
+   "id": "310148f3dc49",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 53",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "cb8df93c9e20",
+     "alg": "(r' U2) (R U R' U') (R U R' U r)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 53
+  },
+  {
+   "id": "e62668ee2b97",
+   "set": "oll",
+   "group": "L shapes",
+   "name": "OLL 54",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "185e6fbad3c1",
+     "alg": "y (r U R' U) (R U' R' U) (R U'2 r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 54
+  },
+  {
+   "id": "a6cbff977897",
+   "set": "oll",
+   "group": "I shapes",
+   "name": "OLL 55",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "127e5eb1a69b",
+     "alg": "(R' F R U) (R U' R'2 F') (R2 U' R') (U R U R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 55
+  },
+  {
+   "id": "4e6a52f915be",
+   "set": "oll",
+   "group": "I shapes",
+   "name": "OLL 56",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "2437c7fa5816",
+     "alg": "(r U r') (U R U' R') M' (U R U'2 r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 56
+  },
+  {
+   "id": "112c29ed8942",
+   "set": "oll",
+   "group": "Corners oriented",
+   "name": "OLL 57",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "5f04d2599b43",
+     "alg": "(R U R' U') M' (U R U' r')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 57
+  },
+  {
+   "id": "36c1f359ccd3",
+   "set": "pll",
+   "group": "Corners only",
+   "name": "Aa Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "2fd5a2dd1ebb",
+     "alg": "y' (l' U R') D2 (R U' R') D2 R2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 1
+  },
+  {
+   "id": "9d5881817268",
+   "set": "pll",
+   "group": "Corners only",
+   "name": "Ab Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "30c9989cf3a0",
+     "alg": "x' (R U' R) D2 (R' U R) D2 R2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 2
+  },
+  {
+   "id": "90690094048f",
+   "set": "pll",
+   "group": "Corners only",
+   "name": "E Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "6e86a386b65f",
+     "alg": "(R' U' R' D') (R U' R' D) (R U R' D') (R U R' D) R2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 3
+  },
+  {
+   "id": "e3fb9cccf55f",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "F Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b3014fe6f6ed",
+     "alg": "(R' U' F') (R U R' U') (R' F) (R2 U' R' U') (R U R' U R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 4
+  },
+  {
+   "id": "bc57deb2f0ef",
+   "set": "pll",
+   "group": "G-perm",
+   "name": "Ga Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d35dfe43319e",
+     "alg": "D' (R2 U R' U) (R' U' R U') (R2 U' D) (R' U R)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 5
+  },
+  {
+   "id": "3898fe077a9b",
+   "set": "pll",
+   "group": "G-perm",
+   "name": "Gb Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "01939535f1ff",
+     "alg": "D (R' U' R U) D' (R2 U R' U) (R U' R U') R'2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 6
+  },
+  {
+   "id": "a0a505587a18",
+   "set": "pll",
+   "group": "G-perm",
+   "name": "Gc Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "309eda8fb2a7",
+     "alg": "y2 (R'2 F2 R U'2) (R U'2 R' F) (R U R' U') (R' F R2)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 7
+  },
+  {
+   "id": "178d72674796",
+   "set": "pll",
+   "group": "G-perm",
+   "name": "Gd Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "421f004c4073",
+     "alg": "D' (R U R' U') D (R2 U' R U') (R' U R' U) R2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 8
+  },
+  {
+   "id": "a08f9cfe8b91",
+   "set": "pll",
+   "group": "Edges only",
+   "name": "H Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "1d69dd96919f",
+     "alg": "(M'2 U') (M'2 U'2) (M'2 U') M'2",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 9
+  },
+  {
+   "id": "67ae04767230",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "Ja Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "60319fff81a3",
+     "alg": "y' r (R'2 F R F') R U'2 (r' U r U'2) r'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 10
+  },
+  {
+   "id": "6c5cb739d3f3",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "Jb Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "928744a80dd8",
+     "alg": "(R U R' F') (R U R' U') (R' F) (R2 U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 11
+  },
+  {
+   "id": "4caa29261c07",
+   "set": "pll",
+   "group": "Diagonal corner swap",
+   "name": "Na Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "ec60064cb444",
+     "alg": "(R U R' U) (R U R' F') (R U R' U') (R' F) (R2 U' R' U2) (R U' R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 12
+  },
+  {
+   "id": "cc5b30751882",
+   "set": "pll",
+   "group": "Diagonal corner swap",
+   "name": "Nb Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c32c88c469c1",
+     "alg": "(r' D' F) (r U' r' F' D) (r2 U r' U') (r' F r F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 13
+  },
+  {
+   "id": "78e592f37a00",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "Ra Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "2e6761185904",
+     "alg": "(R U' R' U') (R U R D) (R' U' R D') (R' U2 R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 14
+  },
+  {
+   "id": "280b6b817a63",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "Rb Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "62a3aedb7a01",
+     "alg": "(R' U2) (R U'2) (R' F R U R' U') (R' F' R2)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 15
+  },
+  {
+   "id": "6defd4e12185",
+   "set": "pll",
+   "group": "Adjacent corner swap",
+   "name": "T Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c12677f51743",
+     "alg": "(R U R' U') (R' F) (R2 U' R' U') (R U R' F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 16
+  },
+  {
+   "id": "61f233afa605",
+   "set": "pll",
+   "group": "Edges only",
+   "name": "Ua Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b32019dc635c",
+     "alg": "(R U' R U) (R U R U') (R' U' R2)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 17
+  },
+  {
+   "id": "bfc36e06bb93",
+   "set": "pll",
+   "group": "Edges only",
+   "name": "Ub Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "2d2bf99f204a",
+     "alg": "(R2 U R U) (R' U' R3 U') (R' U R')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 18
+  },
+  {
+   "id": "c460f1e28451",
+   "set": "pll",
+   "group": "Diagonal corner swap",
+   "name": "V Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "ed211fc9d359",
+     "alg": "(R' U R' U') (R D' R' D) (R' U D') (R2 U' R2) (D R2)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 19
+  },
+  {
+   "id": "dace0968a818",
+   "set": "pll",
+   "group": "Diagonal corner swap",
+   "name": "Y Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "3770661b7c55",
+     "alg": "F (R U' R' U') (R U R' F') (R U R' U') (R' F R F')",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 20
+  },
+  {
+   "id": "e1f7ca665d4b",
+   "set": "pll",
+   "group": "Edges only",
+   "name": "Z Perm",
+   "setup": "",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "e89092dd2514",
+     "alg": "(M'2 U') (M'2 U') (M' U'2) (M'2 U'2) (M' U'2)",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T10:40:55"
+    }
+   ],
+   "order": 21
+  },
+  {
+   "id": "3b2cd3df53a9",
+   "set": "f2l",
+   "group": "Free Pairs",
+   "name": "F2L 1",
+   "setup": "F R' F' R",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "d8e59aceca5a",
+     "alg": "U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 1
+  },
+  {
+   "id": "fb68c73cc72e",
+   "set": "f2l",
+   "group": "Free Pairs",
+   "name": "F2L 2",
+   "setup": "R' F R F'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c5c40188d8dc",
+     "alg": "F R' F' R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 2
+  },
+  {
+   "id": "78acb0f48968",
+   "set": "f2l",
+   "group": "Free Pairs",
+   "name": "F2L 3",
+   "setup": "F' U F",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "dc20e27b8b81",
+     "alg": "F' U' F",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 3
+  },
+  {
+   "id": "fdb92a68f1d1",
+   "set": "f2l",
+   "group": "Free Pairs",
+   "name": "F2L 4",
+   "setup": "R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b7173ec78691",
+     "alg": "R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 4
+  },
+  {
+   "id": "d5b610fe4dee",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 5",
+   "setup": "R U R' U2' R U' R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "ccc4f7676f16",
+     "alg": "U' R U R' U2 R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 5
+  },
+  {
+   "id": "0b77d0f61421",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 6",
+   "setup": "F' U' F U2' F' U F U'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "68803890dd3c",
+     "alg": "U' r U' R' U R U r'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 6
+  },
+  {
+   "id": "8f00086ca814",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 7",
+   "setup": "R U R' U2' R U2' R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fea67228f072",
+     "alg": "U' R U2 R' U' R U2 R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 7
+  },
+  {
+   "id": "68395c15df68",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 8",
+   "setup": "r' U' R2 U' R2' U2' r",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "423cba3f5f1f",
+     "alg": "r' U2 R2 U R2 U r",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 8
+  },
+  {
+   "id": "7da3176bcc49",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 9",
+   "setup": "F' U F U' R U R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "031e6d87d657",
+     "alg": "U' R U' R' U F' U' F",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 9
+  },
+  {
+   "id": "709f9b5e2b10",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 10",
+   "setup": "R U' R' U' R U' R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "035dc66fd47c",
+     "alg": "U' R U R' U R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 10
+  },
+  {
+   "id": "6dce88991e67",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 11",
+   "setup": "F' U F U' R U2' R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "520694f786c0",
+     "alg": "U' R U2 R' U F' U' F",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 11
+  },
+  {
+   "id": "1a7336391997",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 12",
+   "setup": "R U R' U2' R U R' U' R U R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "7bfcd4e4b31c",
+     "alg": "R U' R' U R U' R' U2 R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 12
+  },
+  {
+   "id": "761ff124d253",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 13",
+   "setup": "r U2' R' U R U' R' U M",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "41e52e1287ea",
+     "alg": "y' U R' U R U' R' U' R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 13
+  },
+  {
+   "id": "44d8a9829efc",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 14",
+   "setup": "R U' R' U' R U R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "698523f2a10f",
+     "alg": "U' R U' R' U R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 14
+  },
+  {
+   "id": "bb3297e82251",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 15",
+   "setup": "R U R' U' R U R' U2' R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "a359f027216a",
+     "alg": "M U r U' r' U' M'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 15
+  },
+  {
+   "id": "b9a4b3abe890",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 16",
+   "setup": "F' U F U2' R U R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b3e7f0afc036",
+     "alg": "R U' R' U2 F' U' F",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 16
+  },
+  {
+   "id": "8a9a3a200a1e",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 17",
+   "setup": "R U' R' U R U2' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "3d09ffb0fc87",
+     "alg": "R U2 R' U' R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 17
+  },
+  {
+   "id": "9fbda39d2b0c",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 18",
+   "setup": "R U R' U' R U R' F R' F' R",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "74cd89f309da",
+     "alg": "y' R' U2 R U R' U' R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 18
+  },
+  {
+   "id": "6051a2db0978",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 19",
+   "setup": "R U R' U' R U2' R' U'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "34ea7ac6756c",
+     "alg": "U R U2 R' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 19
+  },
+  {
+   "id": "f0471d4cca85",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 20",
+   "setup": "R U R' F R' F' R2' U R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "b2963980cca7",
+     "alg": "y' U' R' U2 R U' R' U R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 20
+  },
+  {
+   "id": "7f02d9a231e3",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 21",
+   "setup": "R U' R' U2' R U R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "276f069892dc",
+     "alg": "U2 R U R' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 21
+  },
+  {
+   "id": "41bd7750c15c",
+   "set": "f2l",
+   "group": "Disconnected Pairs",
+   "name": "F2L 22",
+   "setup": "F' L' U2' L F",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "3cd297ad303f",
+     "alg": "r U' r' U2 r U r'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 22
+  },
+  {
+   "id": "19d3b8cb3235",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 23",
+   "setup": "R U' R' U R U' R' U2' R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "f1980b1b1106",
+     "alg": "U R U' R' U' R U' R' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 23
+  },
+  {
+   "id": "e97621135d46",
+   "set": "f2l",
+   "group": "Connected Pairs",
+   "name": "F2L 24",
+   "setup": "R U R' F R U R' U' F'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fa65d73c9921",
+     "alg": "F U R U' R' F' R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 24
+  },
+  {
+   "id": "ca2e9e30c730",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 25",
+   "setup": "F' R U R' U' R' F R",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "e621c0985f9f",
+     "alg": "U' R' F R F' R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 25
+  },
+  {
+   "id": "f7fd614bc28c",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 26",
+   "setup": "F' U' F U R U R' U'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "316774ba51c6",
+     "alg": "U R U' R' F R' F' R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 26
+  },
+  {
+   "id": "b799b1327e34",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 27",
+   "setup": "R U R' U' R U R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "7b01de23f909",
+     "alg": "R U' R' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 27
+  },
+  {
+   "id": "7da7192865cc",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 28",
+   "setup": "R' F R F' U R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "40604170d282",
+     "alg": "R U R' U' F R' F' R",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 28
+  },
+  {
+   "id": "2c4d71a4fac1",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 29",
+   "setup": "F R' F' R F R' F' R",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c63a57c668f2",
+     "alg": "R' F R F' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 29
+  },
+  {
+   "id": "679a9d575e61",
+   "set": "f2l",
+   "group": "Corner In Slot",
+   "name": "F2L 30",
+   "setup": "R U' R' U R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "fd95575df560",
+     "alg": "R U R' U' R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 30
+  },
+  {
+   "id": "81cb3c9ecd77",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 31",
+   "setup": "R U R' F R' F' R U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "8f021d95d558",
+     "alg": "U' R' F R F' R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 31
+  },
+  {
+   "id": "57f78dc65aa8",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 32",
+   "setup": "R U' R' U R U' R' U R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "bde084cd1302",
+     "alg": "(U R U' R')3",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 32
+  },
+  {
+   "id": "9af82e932248",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 33",
+   "setup": "R U R' U2' R U R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "c13822a59acc",
+     "alg": "U' R U' R' U2 R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 33
+  },
+  {
+   "id": "454cce8589b5",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 34",
+   "setup": "R U' R' U2' R U' R' U'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "baf3c88f6677",
+     "alg": "U R U R' U2 R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 34
+  },
+  {
+   "id": "277273239d3a",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 35",
+   "setup": "F' U F U' R U' R' U",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "9b3db5994946",
+     "alg": "U' R U R' U F' U' F",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 35
+  },
+  {
+   "id": "2b91c05fbe9a",
+   "set": "f2l",
+   "group": "Edge In Slot",
+   "name": "F2L 36",
+   "setup": "R U' R' U2' F R' F' R U2'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "18f408b70f7e",
+     "alg": "U F' U' F U' R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 36
+  },
+  {
+   "id": "e7fad5d78dc4",
+   "set": "f2l",
+   "group": "Pieces In Slot",
+   "name": "F2L 37",
+   "setup": "R U' R U2' F R2' F' U2' R2'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "cdd7abf6f3bd",
+     "alg": "R2 U2 F R2 F' U2 R' U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 37
+  },
+  {
+   "id": "f0912443db9d",
+   "set": "f2l",
+   "group": "Pieces In Slot",
+   "name": "F2L 38",
+   "setup": "R U' R' U R U2' R' U R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "6224cbbc964c",
+     "alg": "R U' R' U' R U R' U2 R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 38
+  },
+  {
+   "id": "ace3ada8a8b6",
+   "set": "f2l",
+   "group": "Pieces In Slot",
+   "name": "F2L 39",
+   "setup": "R U' R' U' R U R' U2' R U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "15281ef3dc1c",
+     "alg": "R U' R' U R U2 R' U R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 39
+  },
+  {
+   "id": "f32bc045707b",
+   "set": "f2l",
+   "group": "Pieces In Slot",
+   "name": "F2L 40",
+   "setup": "R U R' F U R U' R' F' R U R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "6cc84e0afc86",
+     "alg": "r U' r' U2 r U r' R U R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 40
+  },
+  {
+   "id": "99a45bb3030c",
+   "set": "f2l",
+   "group": "Pieces In Slot",
+   "name": "F2L 41",
+   "setup": "R F U R U' R' F' U' R'",
+   "view": "FR",
+   "notes": "",
+   "algs": [
+    {
+     "id": "e10d6270bbf1",
+     "alg": "R U' R' r U' r' U2 r U r'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T12:00:55"
+    }
+   ],
+   "order": 41
+  }
+ ],
+ "published": "2026-12-16T13:41:52"
+}

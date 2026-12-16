@@ -7,7 +7,7 @@ import json
 import mimetypes
 import os
 import posixpath
-from datetime import date
+from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
 
@@ -15,7 +15,33 @@ from . import importers
 from . import __version__
 from .store import MAX_BACKUPS, Store, StoreError
 
-STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_DIR = os.path.join(ROOT_DIR, "static")
+# The read-only website (index.html in the project folder) shows this file.
+PUBLISHED_PATH = os.path.join(ROOT_DIR, "published", "algorithms.json")
+
+
+def published_at():
+    """When the website data was last published (from the file itself), or None."""
+    try:
+        with open(PUBLISHED_PATH, encoding="utf-8") as f:
+            return json.load(f).get("published")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def publish(store):
+    """Write a copy of the database for the read-only website."""
+    data = store.snapshot()
+    data["published"] = datetime.now().isoformat(timespec="seconds")
+    os.makedirs(os.path.dirname(PUBLISHED_PATH), exist_ok=True)
+    tmp = PUBLISHED_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, PUBLISHED_PATH)
+    return {"path": os.path.relpath(PUBLISHED_PATH, ROOT_DIR), "cases": len(data["cases"]),
+            "published_at": data["published"]}
 MAX_BODY = 20 * 1024 * 1024
 
 
@@ -116,7 +142,8 @@ def make_handler(store):
 
             if method == "GET" and parts == ["info"]:
                 return self._send(200, {"data_path": store.path, "backup_dir": store.backup_dir,
-                                        "max_backups": MAX_BACKUPS, "version": __version__})
+                                        "max_backups": MAX_BACKUPS, "version": __version__,
+                                        "published_at": published_at()})
             if method == "GET" and parts == ["db"]:
                 return self._send(200, store.snapshot())
             if method == "GET" and parts == ["export.json"]:
@@ -159,6 +186,10 @@ def make_handler(store):
                 if method == "DELETE":
                     store.delete_alg(parts[1], parts[3])
                     return self._send(200, {"ok": True})
+
+            # Publish a read-only copy for the website
+            if parts == ["publish"] and method == "POST":
+                return self._send(200, publish(store))
 
             # Import: first preview, then commit
             if parts == ["import", "preview"] and method == "POST":

@@ -223,6 +223,22 @@ class ServerTests(unittest.TestCase):
         status, _ = self.call("DELETE", f"/api/cases/{c['id']}")
         self.assertEqual(status, 200)
 
+    def test_publish(self):
+        from algmanager import server
+        old = server.PUBLISHED_PATH
+        server.PUBLISHED_PATH = os.path.join(self.dir.name, "published", "algorithms.json")
+        try:
+            status, res = self.call("POST", "/api/publish", {})
+            self.assertEqual(status, 200)
+            with open(server.PUBLISHED_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+            self.assertIn("published", data)
+            self.assertEqual(len(data["cases"]), res["cases"])
+            status, info = self.call("GET", "/api/info")
+            self.assertEqual(info["published_at"], data["published"])
+        finally:
+            server.PUBLISHED_PATH = old
+
     def test_rejects_other_websites(self):
         status, err = self.call("POST", "/api/sets", {"name": "Evil"}, {"Origin": "https://evil.example"})
         self.assertEqual(status, 400)
