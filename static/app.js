@@ -124,8 +124,7 @@
       <a class="nav-item ${active("#/main")}" href="#/main"><span>★ My main algs</span><span class="count">${mains}</span></a>
       <div class="nav-title">Data</div>
       <a class="nav-item ${active("#/import")}" href="#/import"><span>Import</span></a>
-      <a class="nav-item ${active("#/export")}" href="#/export"><span>Export &amp; backups</span></a>
-      <div class="sidebar-foot">Changes are saved automatically.</div>`;
+      <a class="nav-item ${active("#/export")}" href="#/export"><span>Export &amp; backups</span></a>`;
     $("#add-set").addEventListener("click", () => setDialog());
   }
  
@@ -435,12 +434,13 @@
     const filter = ui.mainSet;
     const opts = `<option value="">All sets</option>` + db.sets.map((s) => `<option value="${esc(s.id)}" ${filter === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("");
     let html = "";
-    let missing = 0;
+    const missing = []; // [set, [cases with algs but no main]]
     for (const s of db.sets) {
       if (filter && s.id !== filter) continue;
       const cases = casesOf(s.id);
       const withMain = cases.filter(mainAlg);
-      missing += cases.filter((c) => c.algs.length && !mainAlg(c)).length;
+      const noMain = cases.filter((c) => c.algs.length && !mainAlg(c));
+      if (noMain.length) missing.push([s, noMain]);
       if (!withMain.length) continue;
       const groups = groupsOf(s.id);
       const order = groups.concat(withMain.some((c) => !c.group) ? [""] : []);
@@ -461,7 +461,10 @@
           <button class="btn" id="copy-main">Copy as text</button>
           <button class="btn" onclick="window.print()">Print</button>
         </div></div>
-      ${missing ? `<p class="muted">${missing} case(s) have algorithms but no main alg yet. Open a case and press ☆ to choose one.</p>` : ""}
+      ${missing.length ? `<div class="callout no-main"><b>No main alg yet</b> <span class="muted">(open a case and press ☆ to choose one)</span>
+        ${missing.map(([s, list]) => `<div class="no-main-row"><a href="#/set/${esc(s.id)}"><b>${esc(s.name)}:</b></a>
+          ${list.map((c) => `<a class="pill link" href="#/case/${c.id}">${esc(c.name)}</a>`).join(" ")}</div>`).join("")}
+      </div>` : ""}
       ${html || `<div class="callout">No main algs yet. Open any case and click the ☆ star next to the algorithm you use.</div>`}`;
   }
  
