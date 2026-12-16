@@ -4,7 +4,7 @@
 
 A database of 3x3 speedcubing algorithms that I personally use, including F2L, OLL, PLL and more. Every case has a diagram, a main algorithm, and alternative algs.
 
-![F2L set page](docs/screenshot-f2l.png)
+![F2L set page](docs/main-page.jpg)
 
 ## How to navigate
 
