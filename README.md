@@ -181,7 +181,7 @@ you do. New sets and cases are created automatically, and algorithms you already
 - **Download CSV**: opens in Excel / Numbers / Google Sheets.
 
 Your data lives in `data/algorithms.json` inside the app folder. Every change also keeps the previous version in
-`data/backups/` (the last 20). To restore one: stop the app, copy the backup over `data/algorithms.json`, start
+`data/backups/` (only the last 3 are kept; to change that number, edit `MAX_BACKUPS` near the top of `algmanager/store.py`). To restore one: stop the app, copy the backup over `data/algorithms.json`, start
 the app again.
 
 **Moving to a new version of the app**: copy your `data` folder into the new app folder (or export JSON from the

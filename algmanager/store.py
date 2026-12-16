@@ -14,7 +14,7 @@ from . import notation
 
 FORMAT_NAME = "cubing-alg-manager"
 FORMAT_VERSION = 1
-MAX_BACKUPS = 20
+MAX_BACKUPS = 3  # how many old versions to keep in data/backups
 
 # Diagram styles: how a case picture is drawn.
 #   f2l - 3D-style view of the cube, last-layer pieces greyed out
