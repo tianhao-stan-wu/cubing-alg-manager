@@ -49,10 +49,21 @@
   // ---------------- notation ----------------
   const MOVE_RE = /([RLUDFB]w|[RLUDFBrludfbMESxyz])(\d*)(['’`]?)(\d*)/y;
   const IGNORED_RE = /[\s()\[\]{},.*]+/g;
+  const REPEAT_RE = /\(([^()]*)\)\s*([2-9])(?![\d'’`])/;
+
+  /** Expand repeated groups: "(R U R' U')2" -> "R U R' U' R U R' U'". */
+  function expandRepeats(text) {
+    let prev;
+    do {
+      prev = text;
+      text = text.replace(REPEAT_RE, (m, body, n) => " " + Array(+n).fill(body).join(" ") + " ");
+    } while (text !== prev);
+    return text;
+  }
 
   /** Parse an algorithm. Returns {moves:[{letter, turns}], error}. turns: 1, 2 or -1. */
   function parse(alg) {
-    const text = String(alg || "").replace(IGNORED_RE, " ").trim();
+    const text = expandRepeats(String(alg || "")).replace(IGNORED_RE, " ").trim();
     const moves = [];
     let pos = 0;
     while (pos < text.length) {
@@ -134,13 +145,40 @@
     return colorAt(idx, n, n);
   }
 
+  const clone = (state) => state.map((s) => ({ p: s.p.slice(), n: s.n.slice(), c: s.c }));
+
+  /**
+   * Turn the whole cube back to the standard orientation (top colour on top, front colour in
+   * front). Needed because algorithms may contain rotations, e.g. "x' R U' R D2 ..." or "y U' L' U L":
+   * the case is always shown, and checked, as you hold the cube before starting.
+   */
+  const ROTATIONS = (() => {
+    const list = [];
+    for (const a of ["", "x", "x2", "x'", "z", "z'"]) for (const b of ["", "y", "y2", "y'"]) list.push(parse((a + " " + b).trim() || "y y y y").moves);
+    return list;
+  })();
+  /** The whole-cube rotation that brings `state` back to the standard orientation. */
+  function findFix(state) {
+    const ok = (st) => { const i = index(st); return centerColor(i, "U") === "U" && centerColor(i, "F") === "F"; };
+    if (ok(state)) return [];
+    for (const r of ROTATIONS) if (ok(applyMoves(clone(state), r))) return r;
+    return [];
+  }
+  function orientUp(state) {
+    const fix = findFix(state);
+    return fix.length ? applyMoves(state, fix) : state;
+  }
+
   /** The case state: what the cube looks like before you do the algorithm. */
   function caseState({ setup, alg }) {
     const st = solved();
-    if (setup && setup.trim()) return apply(st, setup);
+    if (setup && setup.trim()) return orientUp(apply(st, setup));
     const p = parse(alg);
     if (p.error) return null;
-    return applyMoves(st, invert(p.moves));
+    // If the algorithm ends with the cube turned (net rotation), start from a solved cube turned
+    // the same way, so the case comes out in the standard orientation.
+    const fix = findFix(applyMoves(solved(), p.moves));
+    return applyMoves(st, invert(fix).concat(invert(p.moves)));
   }
 
   // ---------------- solved checks (used to verify that alternatives solve a case) ----------------
@@ -184,10 +222,14 @@
     const p = parse(alg);
     if (!start || p.error) return null;
     const check = kind === "f2l" ? f2lSolved : kind === "oll" ? ollSolved : fullySolved;
-    for (const pre of AUFS) {
+    // For last-layer cases, also allow looking at the cube from another side (y rotations),
+    // because algorithms may start or end with a rotation. F2L keeps the slot fixed.
+    const views = kind === "f2l" ? [[]] : AUFS.map((a) => a.map((m) => ({ letter: "y", turns: m.turns })));
+    for (const view of views) for (const auf of AUFS) {
+      const pre = view.concat(auf);
       for (const post of AUFS) {
-        const st = start.map((s) => ({ p: s.p.slice(), n: s.n.slice(), c: s.c }));
-        applyMoves(st, pre.concat(p.moves, post));
+        let st = applyMoves(clone(start), pre.concat(p.moves));
+        st = applyMoves(orientUp(st), post);
         if (check(st)) return true;
       }
     }
@@ -292,7 +334,7 @@
 
   const api = {
     COLORS, parse, invert, moveCount, solved, apply, applyMoves, caseState,
-    f2lSolved, ollSolved, fullySolved, solvesCase, diagram, placeholderSVG, index, colorAt,
+    f2lSolved, ollSolved, fullySolved, solvesCase, orientUp, diagram, placeholderSVG, index, colorAt,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Cube = api;

@@ -25,6 +25,10 @@ class NotationTests(unittest.TestCase):
         self.assertIsNone(notation.tokenize("R U Q"))
         self.assertIsNone(notation.tokenize("Hello"))
 
+    def test_repeat_groups(self):
+        self.assertEqual(notation.tokenize("F (R U R' U')2 F'"), "F R U R' U' R U R' U' F'".split())
+        self.assertEqual(notation.normalize("(R U R' U') 2"), "R U R' U' R U R' U'")
+
     def test_normalize(self):
         self.assertEqual(notation.normalize("(R U R')  U'"), "R U R' U'")
 

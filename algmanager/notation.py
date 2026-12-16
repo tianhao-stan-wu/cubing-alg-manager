@@ -7,6 +7,17 @@ import re
 MOVE_RE = re.compile(r"([RLUDFB]w|[RLUDFBrludfbMESxyz])(\d*)(['’`]?)(\d*)")
 # Characters that are allowed between moves but carry no meaning.
 IGNORED_RE = re.compile(r"[\s()\[\]{},.*]+")
+# A bracketed group followed by a count, e.g. "(R U R' U')2".
+REPEAT_RE = re.compile(r"\(([^()]*)\)\s*([2-9])(?![\d'’`])")
+
+
+def expand_repeats(text):
+    """Expand repeated groups: "(R U R' U')2" -> "R U R' U' R U R' U'"."""
+    while True:
+        new = REPEAT_RE.sub(lambda m: " " + " ".join([m.group(1)] * int(m.group(2))) + " ", text)
+        if new == text:
+            return text
+        text = new
 PRIME_CHARS = "'’`"
 
 
@@ -15,7 +26,7 @@ def tokenize(alg):
     the text contains anything that is not valid move notation."""
     if alg is None:
         return None
-    text = IGNORED_RE.sub(" ", str(alg)).strip()
+    text = IGNORED_RE.sub(" ", expand_repeats(str(alg))).strip()
     if not text:
         return []
     moves = []

@@ -64,3 +64,11 @@ t("diagrams render as SVG", () => {
   assert.ok(Cube.diagram("ll", { alg: "garbage!" }).includes(">?<"));
 });
 console.log(`\n${passed} cube tests passed`);
+// repeated groups
+{
+  const a = Cube.parse("F (R U R' U')2 F'"), b = Cube.parse("F R U R' U' R U R' U' F'");
+  assert.deepStrictEqual(a.moves, b.moves);
+  assert.ok(Cube.parse("(R U R' U') 2").moves.length === 8);
+  assert.ok(Cube.parse("(R)3").moves.length === 3);
+  console.log("ok - repeated groups expand");
+}

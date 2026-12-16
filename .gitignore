@@ -1,0 +1,64 @@
+# ------------------------------------------------------------
+# Files that should NOT be uploaded to GitHub
+# ------------------------------------------------------------
+
+# Your personal algorithm database and its automatic backups
+# (only the README in the data folder is shared)
+data/*
+!data/README.md
+*.bak
+
+# Exported files you downloaded from the app, if saved in this folder
+algorithms-*.json
+algorithms-*.csv
+
+# Python virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+node_modules/
+test-results/
+playwright-report/
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Windows / Linux
+Thumbs.db
+desktop.ini
+*~
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# Secrets (never commit these)
+.env
+.env.*

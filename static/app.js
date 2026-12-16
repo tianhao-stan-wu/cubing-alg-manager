@@ -1,14 +1,14 @@
 /* Cubing Algorithm Manager - web interface. Plain JavaScript, no build step. */
 (function () {
   "use strict";
-
+ 
   const DIAGRAM_LABELS = { f2l: "F2L (3D view)", oll: "OLL (top, yellow only)", ll: "Last layer (top, full colours)" };
   const VIEWS = { FR: "Front-right", FL: "Front-left", BL: "Back-left", BR: "Back-right" };
-
+ 
   let db = { sets: [], cases: [] };
   let info = {};
   const ui = { groupFilter: {}, importRows: null, importSource: "", importTab: "file", mainSet: "" };
-
+ 
   // ---------------- helpers ----------------
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -17,7 +17,7 @@
   function naturalCompare(a, b) {
     return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
   }
-
+ 
   async function api(method, path, body) {
     const res = await fetch("/api/" + path, {
       method,
@@ -29,11 +29,11 @@
     if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
     return data;
   }
-
+ 
   async function reload() {
     db = await api("GET", "db");
   }
-
+ 
   /** Run a change, reload the database, re-render, and show errors as a toast. */
   async function act(fn, okMessage) {
     try {
@@ -47,7 +47,7 @@
       throw e;
     }
   }
-
+ 
   let toastTimer;
   function toast(msg, isError) {
     const t = $("#toast");
@@ -56,7 +56,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (t.className = ""), isError ? 5000 : 2200);
   }
-
+ 
   const setById = (id) => db.sets.find((s) => s.id === id);
   const casesOf = (setId) => db.cases.filter((c) => c.set === setId).sort(byOrder);
   const mainAlg = (c) => c.algs.find((a) => a.main);
@@ -77,7 +77,7 @@
     const n = Cube.moveCount(alg);
     return n == null ? "" : `${n} move${n === 1 ? "" : "s"}`;
   }
-
+ 
   // ---------------- modal ----------------
   function modal(title, bodyHTML, { onMount, wide } = {}) {
     const root = $("#modal-root");
@@ -93,7 +93,7 @@
     return close;
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#modal-root").innerHTML = ""; });
-
+ 
   function confirmBox(message, okLabel = "Delete") {
     return new Promise((resolve) => {
       modal("Are you sure?", `<p>${esc(message)}</p>
@@ -105,7 +105,7 @@
       });
     });
   }
-
+ 
   // ---------------- sidebar ----------------
   function renderSidebar(route) {
     const active = (h) => (location.hash === h || route.startsWith(h.slice(1)) ? "active" : "");
@@ -128,7 +128,7 @@
       <div class="sidebar-foot">Changes are saved automatically.</div>`;
     $("#add-set").addEventListener("click", () => setDialog());
   }
-
+ 
   function setDialog(set) {
     const opts = Object.entries(DIAGRAM_LABELS).map(([k, v]) => `<option value="${k}" ${set && set.diagram === k ? "selected" : ""}>${v}</option>`).join("");
     modal(set ? "Edit set" : "New algorithm set", `
@@ -162,7 +162,7 @@
       },
     });
   }
-
+ 
   // ---------------- case cards ----------------
   function caseCard(c, { showSet } = {}) {
     const m = mainAlg(c), r = refAlg(c);
@@ -175,7 +175,7 @@
       ${alt > 0 ? `<div class="alt-count">+${alt} alternative${alt === 1 ? "" : "s"}</div>` : ""}
     </a>`;
   }
-
+ 
   // ---------------- pages ----------------
   function pageHome() {
     const total = db.cases.reduce((t, c) => t + c.algs.length, 0);
@@ -192,7 +192,7 @@
         <b>+ Add case</b>, or go to <a href="#/import">Import</a> to bring in algorithms from a CSV/JSON file, pasted text or a web page.</div>` : ""}
       <div class="set-grid">${cards}</div>`;
   }
-
+ 
   function pageSet(id) {
     const s = setById(id);
     if (!s) return `<p>Set not found. <a href="#/">Back</a></p>`;
@@ -222,7 +222,7 @@
       ${chips}
       ${cases.length ? sections.join("") : `<div class="callout">No cases in ${esc(s.name)} yet. Press <b>+ Add case</b> to create your first one, or <a href="#/import">import</a> a file.</div>`}`;
   }
-
+ 
   function mountSet(id) {
     const s = setById(id);
     if (!s) return;
@@ -230,7 +230,7 @@
     $("#add-case").addEventListener("click", () => caseDialog(null, s.id));
     $$(".chip").forEach((b) => b.addEventListener("click", () => { ui.groupFilter[id] = b.dataset.group; render(); }));
   }
-
+ 
   function caseDialog(c, setId) {
     const sid = c ? c.set : setId;
     const setOpts = db.sets.map((s) => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>${esc(s.name)}</option>`).join("");
@@ -280,7 +280,7 @@
       },
     });
   }
-
+ 
   function showValidity(alg, target) {
     if (!target) return;
     if (!alg.trim()) { target.textContent = ""; target.className = "validation"; return; }
@@ -288,7 +288,7 @@
     target.textContent = p.error ? "⚠ " + p.error : `✓ ${moveCountLabel(alg)}`;
     target.className = "validation " + (p.error ? "bad" : "good");
   }
-
+ 
   function verifyBadge(c, alg) {
     const r = refAlg(c);
     if (!c.setup && (!r || r.alg === alg.alg)) return "";
@@ -298,7 +298,7 @@
       ? '<span class="badge good" title="Checked: this algorithm solves the case shown (allowing a U turn before/after)">✓ solves case</span>'
       : '<span class="badge warn" title="This algorithm does not solve the case in the diagram. Check for a typo, or it may need a rotation.">⚠ different case?</span>';
   }
-
+ 
   function pageCase(id) {
     const c = db.cases.find((x) => x.id === id);
     if (!c) return `<p>Case not found. <a href="#/">Back</a></p>`;
@@ -365,7 +365,7 @@
         </div>
       </div>`;
   }
-
+ 
   function mountCase(id) {
     const c = db.cases.find((x) => x.id === id);
     if (!c) return;
@@ -409,7 +409,7 @@
       }));
     });
   }
-
+ 
   function algDialog(c, a) {
     modal("Edit algorithm", `
       <form id="alg-form" class="form">
@@ -430,7 +430,7 @@
       },
     });
   }
-
+ 
   function pageMain() {
     const filter = ui.mainSet;
     const opts = `<option value="">All sets</option>` + db.sets.map((s) => `<option value="${esc(s.id)}" ${filter === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("");
@@ -464,7 +464,7 @@
       ${missing ? `<p class="muted">${missing} case(s) have algorithms but no main alg yet. Open a case and press ☆ to choose one.</p>` : ""}
       ${html || `<div class="callout">No main algs yet. Open any case and click the ☆ star next to the algorithm you use.</div>`}`;
   }
-
+ 
   function mountMain() {
     $("#main-filter").addEventListener("change", (e) => { ui.mainSet = e.target.value; render(); });
     $("#copy-main").addEventListener("click", async () => {
@@ -480,7 +480,7 @@
       try { await navigator.clipboard.writeText(lines.join("\n")); toast("Copied to clipboard"); } catch (e) { toast("Could not copy", true); }
     });
   }
-
+ 
   function pageSearch(q) {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = db.cases.filter((c) => {
@@ -491,13 +491,13 @@
     return `<div class="page-head"><h1>Search: “${esc(q)}”</h1></div>
       ${hits.length ? `<div class="case-grid">${hits.map((c) => caseCard(c, { showSet: true })).join("")}</div>` : '<p class="muted">Nothing found.</p>'}`;
   }
-
+ 
   // ---------------- import ----------------
   const CSV_TEMPLATE = "set,group,case,alg,main,tags,notes,setup\n" +
     "F2L,Basic inserts,F2L 1,U R U' R',yes,,,\n" +
     "F2L,Basic inserts,F2L 1,R' F R F',,sledgehammer,,\n" +
     "OLL,Sune,Sune,R U R' U R U2 R',yes,,,\n";
-
+ 
   function pageImport() {
     const tab = ui.importTab;
     const tabs = [["file", "File (CSV / JSON)"], ["text", "Paste text"], ["url", "Web address"]]
@@ -527,7 +527,7 @@
       <div class="panel">${source}</div>
       <div id="preview">${ui.importRows ? previewHTML() : ""}</div>`;
   }
-
+ 
   function previewHTML() {
     const rows = ui.importRows;
     const setNames = db.sets.map((s) => s.name);
@@ -567,7 +567,7 @@
         <button class="btn primary" id="do-import">Import ${chosen} row${chosen === 1 ? "" : "s"}</button></div>
     </div>`;
   }
-
+ 
   function setPreview(rows, source) {
     ui.importRows = rows.map((r) => ({
       set: r.set || "", group: r.group || "", case: r.case || "", alg: r.alg || "",
@@ -579,14 +579,14 @@
     if (!rows.length) toast("No algorithms were found", true);
     else $("#preview").scrollIntoView({ behavior: "smooth" });
   }
-
+ 
   async function preview(body) {
     try {
       const res = await api("POST", "import/preview", body);
       setPreview(res.rows, res.source);
     } catch (e) { toast(e.message, true); }
   }
-
+ 
   function mountImport() {
     $$(".tab").forEach((b) => b.addEventListener("click", () => { ui.importTab = b.dataset.tab; render(); }));
     const file = $("#import-file");
@@ -670,7 +670,7 @@
         </ul><div class="actions"><button class="btn primary" data-close>OK</button></div>`);
     });
   }
-
+ 
   function download(name, text, type) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type }));
@@ -679,7 +679,7 @@
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-
+ 
   function pageExport() {
     const algs = db.cases.reduce((t, c) => t + c.algs.length, 0);
     return `<div class="page-head"><h1>Export &amp; backups</h1></div>
@@ -701,16 +701,18 @@
         <p class="muted small">(The last ${esc(info.max_backups || 20)} versions are kept. To restore one, stop the app, copy it over the main file, and start the app again.)</p>
       </div>`;
   }
-
+ 
   // ---------------- router ----------------
   function currentRoute() { return decodeURIComponent(location.hash.replace(/^#/, "")) || "/"; }
-
+ 
   function render() {
     const route = currentRoute();
     renderSidebar(route);
     const main = $("#main");
     const m = route.match(/^\/(set|case|search)\/(.+)$/);
-    const scroll = main.dataset.route === route ? window.scrollY : 0;
+    // Same page (after an edit): stay where you were. Returning to a page you visited
+    // before (e.g. back to the set after editing a case): go back to where you left it.
+    const scroll = main.dataset.route === route ? window.scrollY : (scrollMemory[route] || 0);
     if (m && m[1] === "set") { main.innerHTML = pageSet(m[2]); mountSet(m[2]); }
     else if (m && m[1] === "case") { main.innerHTML = pageCase(m[2]); mountCase(m[2]); }
     else if (m && m[1] === "search") { main.innerHTML = pageSearch(m[2]); }
@@ -720,9 +722,27 @@
     else { main.innerHTML = pageHome(); }
     main.dataset.route = route;
     window.scrollTo(0, scroll);
+    // Coming back to a set from a case: make sure that case's card is on screen.
+    if (lastCase && route.startsWith("/set/")) {
+      const card = $(`.case-card[href="#/case/${lastCase}"]`);
+      if (card) {
+        const r = card.getBoundingClientRect();
+        if (r.bottom < 60 || r.top > window.innerHeight) card.scrollIntoView({ block: "center" });
+        card.classList.add("just-visited");
+      }
+    }
+    const caseMatch = route.match(/^\/case\/(.+)$/);
+    lastCase = caseMatch ? caseMatch[1] : lastCase;
   }
-
-  window.addEventListener("hashchange", () => { $("#modal-root").innerHTML = ""; render(); });
+ 
+  const scrollMemory = {};
+  let lastCase = null;
+  window.addEventListener("hashchange", () => {
+    const prev = $("#main").dataset.route;
+    if (prev) scrollMemory[prev] = window.scrollY;
+    $("#modal-root").innerHTML = "";
+    render();
+  });
   let searchTimer;
   $("#search").addEventListener("input", (e) => {
     clearTimeout(searchTimer);
@@ -732,7 +752,7 @@
       else if (location.hash.startsWith("#/search/")) location.hash = "#/";
     }, 200);
   });
-
+ 
   (async function start() {
     try {
       [db, info] = await Promise.all([api("GET", "db"), api("GET", "info")]);
@@ -742,3 +762,4 @@
     }
   })();
 })();
+ 

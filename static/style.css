@@ -198,3 +198,6 @@ table.preview tr.invalid { opacity: .6; }
   .layout { display: block; }
   .main-card, .main-set h2 { background: white; color: black; border-color: #ccc; break-inside: avoid; }
 }
+
+/* the case you just came back from */
+.case-card.just-visited { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(79,140,255,.25); }
