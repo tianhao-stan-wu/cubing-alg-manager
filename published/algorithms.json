@@ -1194,10 +1194,18 @@
     {
      "id": "2fd5a2dd1ebb",
      "alg": "y' (l' U R') D2 (R U' R') D2 R2",
-     "main": true,
+     "main": false,
      "tags": [],
      "notes": "",
      "added": "2026-12-16T10:40:55"
+    },
+    {
+     "id": "2d8c541bf146",
+     "alg": "x' R2 D2 (R' U' R) D2 (R' U R') x",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T14:58:27"
     }
    ],
    "order": 1
@@ -1218,6 +1226,14 @@
      "tags": [],
      "notes": "",
      "added": "2026-12-16T10:40:55"
+    },
+    {
+     "id": "19fed185fced",
+     "alg": "y' x R2' D2 (R U R') D2 (R U' R)",
+     "main": false,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T15:00:32"
     }
    ],
    "order": 2
@@ -1518,6 +1534,14 @@
      "tags": [],
      "notes": "",
      "added": "2026-12-16T10:40:55"
+    },
+    {
+     "id": "165c7c4c2b55",
+     "alg": "y2 (R U R' U) (R' U' R2 U') R' U R' U R",
+     "main": false,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T15:03:34"
     }
    ],
    "order": 17
@@ -1538,6 +1562,14 @@
      "tags": [],
      "notes": "",
      "added": "2026-12-16T10:40:55"
+    },
+    {
+     "id": "94578d0a1209",
+     "alg": "y2 (R' U R' U') R3 U' (R' U R U) R2'",
+     "main": false,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T15:06:23"
     }
    ],
    "order": 18
@@ -1598,6 +1630,14 @@
      "tags": [],
      "notes": "",
      "added": "2026-12-16T10:40:55"
+    },
+    {
+     "id": "8c8a01264a90",
+     "alg": "y' M' U' (M2' U' M2') U' (M' U'2 M'2)",
+     "main": false,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T15:08:12"
     }
    ],
    "order": 21
@@ -1854,10 +1894,18 @@
     {
      "id": "41e52e1287ea",
      "alg": "y' U R' U R U' R' U' R",
-     "main": true,
+     "main": false,
      "tags": [],
      "notes": "",
      "added": "2026-12-16T12:00:55"
+    },
+    {
+     "id": "70240584b056",
+     "alg": "R U' R' U R' F R F' R U' R'",
+     "main": true,
+     "tags": [],
+     "notes": "",
+     "added": "2026-12-16T15:43:50"
     }
    ],
    "order": 13
@@ -1892,12 +1940,12 @@
    "notes": "",
    "algs": [
     {
-     "id": "a359f027216a",
-     "alg": "M U r U' r' U' M'",
+     "id": "e9badfb60c07",
+     "alg": "R' D' R U' R' D R U R U' R'",
      "main": true,
      "tags": [],
      "notes": "",
-     "added": "2026-12-16T12:00:55"
+     "added": "2026-12-16T15:20:39"
     }
    ],
    "order": 15
@@ -2423,5 +2471,5 @@
    "order": 41
   }
  ],
- "published": "2026-12-16T13:41:52"
+ "published": "2026-12-16T16:13:45"
 }
