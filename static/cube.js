@@ -9,7 +9,7 @@
  */
 (function (root) {
   "use strict";
-
+ 
   // Colours of each face when the cube is solved. Change these to match your cube.
   // Default: yellow top, white bottom, green front (white cross on the bottom).
   const COLORS = {
@@ -22,11 +22,11 @@
   };
   const GREY = "#55575c";
   const OUTLINE = "#1b1c1f";
-
+ 
   const FACE_NORMALS = {
     U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0],
   };
-
+ 
   // letter -> [axis, direction of a clockwise quarter turn, which layers move]
   const ALL = () => true;
   const MOVES = {
@@ -37,7 +37,7 @@
     F: ["z", -1, (p) => p[2] === 1], B: ["z", 1, (p) => p[2] === -1], S: ["z", -1, (p) => p[2] === 0],
     f: ["z", -1, (p) => p[2] >= 0], b: ["z", 1, (p) => p[2] <= 0], z: ["z", -1, ALL],
   };
-
+ 
   // Rotate a vector a quarter turn about an axis (dir +1 = counter-clockwise, right-hand rule).
   function rot(v, axis, dir) {
     const [x, y, z] = v;
@@ -45,12 +45,12 @@
     if (axis === "y") return dir > 0 ? [z, y, -x] : [-z, y, x];
     return dir > 0 ? [-y, x, z] : [y, -x, z];
   }
-
+ 
   // ---------------- notation ----------------
   const MOVE_RE = /([RLUDFB]w|[RLUDFBrludfbMESxyz])(\d*)(['’`]?)(\d*)/y;
   const IGNORED_RE = /[\s()\[\]{},.*]+/g;
   const REPEAT_RE = /\(([^()]*)\)\s*([2-9])(?![\d'’`])/;
-
+ 
   /** Expand repeated groups: "(R U R' U')2" -> "R U R' U' R U R' U'". */
   function expandRepeats(text) {
     let prev;
@@ -60,7 +60,7 @@
     } while (text !== prev);
     return text;
   }
-
+ 
   /** Parse an algorithm. Returns {moves:[{letter, turns}], error}. turns: 1, 2 or -1. */
   function parse(alg) {
     const text = expandRepeats(String(alg || "")).replace(IGNORED_RE, " ").trim();
@@ -85,17 +85,17 @@
     }
     return { moves, error: moves.length ? null : "No moves" };
   }
-
+ 
   function invert(moves) {
     return moves.slice().reverse().map((m) => ({ letter: m.letter, turns: m.turns === 2 ? 2 : -m.turns }));
   }
-
+ 
   function moveCount(alg) {
     // Half-turn metric, ignoring rotations.
     const p = parse(alg);
     return p.error ? null : p.moves.filter((m) => !"xyz".includes(m.letter)).length;
   }
-
+ 
   // ---------------- cube state ----------------
   function solved() {
     const stickers = [];
@@ -112,7 +112,7 @@
     }
     return stickers;
   }
-
+ 
   function applyMoves(state, moves) {
     for (const mv of moves) {
       const [axis, dir, inLayer] = MOVES[mv.letter];
@@ -125,13 +125,13 @@
     }
     return state;
   }
-
+ 
   function apply(state, alg) {
     const p = typeof alg === "string" ? parse(alg) : { moves: alg, error: null };
     if (p.error) throw new Error(p.error);
     return applyMoves(state, p.moves);
   }
-
+ 
   const key = (p, n) => p.join(",") + "|" + n.join(",");
   function index(state) {
     const m = new Map();
@@ -139,14 +139,14 @@
     return m;
   }
   function colorAt(idx, p, n) { return idx.get(key(p, n)); }
-
+ 
   function centerColor(idx, face) {
     const n = FACE_NORMALS[face];
     return colorAt(idx, n, n);
   }
-
+ 
   const clone = (state) => state.map((s) => ({ p: s.p.slice(), n: s.n.slice(), c: s.c }));
-
+ 
   /**
    * Turn the whole cube back to the standard orientation (top colour on top, front colour in
    * front). Needed because algorithms may contain rotations, e.g. "x' R U' R D2 ..." or "y U' L' U L":
@@ -168,7 +168,7 @@
     const fix = findFix(state);
     return fix.length ? applyMoves(state, fix) : state;
   }
-
+ 
   /** The case state: what the cube looks like before you do the algorithm. */
   function caseState({ setup, alg }) {
     const st = solved();
@@ -180,7 +180,7 @@
     const fix = findFix(applyMoves(solved(), p.moves));
     return applyMoves(st, invert(fix).concat(invert(p.moves)));
   }
-
+ 
   // ---------------- solved checks (used to verify that alternatives solve a case) ----------------
   function facesUniform(state, filter) {
     const idx = index(state);
@@ -191,7 +191,7 @@
     }
     return true;
   }
-
+ 
   /** Is the first two layers solved (relative to the centres), whichever face is on top? */
   function f2lSolved(state) {
     const idx = index(state);
@@ -201,18 +201,18 @@
     for (const s of state) if (s.c === top) llPieces.add(s.p.join(","));
     return facesUniform(state, (s) => !llPieces.has(s.p.join(",")) || s.p.every((v, i) => v === s.n[i]));
   }
-
+ 
   function ollSolved(state) {
     if (!f2lSolved(state)) return false;
     const idx = index(state);
     const top = centerColor(idx, "U");
     return state.filter((s) => s.n[1] === 1).every((s) => s.c === top);
   }
-
+ 
   function fullySolved(state) { return facesUniform(state); }
-
+ 
   const AUFS = [[], [{ letter: "U", turns: 1 }], [{ letter: "U", turns: 2 }], [{ letter: "U", turns: -1 }]];
-
+ 
   /**
    * Does `alg` solve the case (given by setup or by reference alg)? Allows a U
    * turn before and after. kind: "f2l", "oll" or "ll".
@@ -235,10 +235,11 @@
     }
     return false;
   }
-
+ 
   // ---------------- diagrams ----------------
-  const VIEW_ROTATION = { FR: "", FL: "y'", BL: "y2", BR: "y" };
-
+  // Rotation that turns the FR slot to each position in the picture.
+  const VIEW_ROTATION = { FR: "", FL: "y", BL: "y2", BR: "y'" };
+ 
   function colorFn(state, kind) {
     const idx = index(state);
     const top = centerColor(idx, "U");
@@ -255,12 +256,12 @@
       return COLORS[c];
     };
   }
-
+ 
   function poly(points, fill, extra = "") {
     const d = points.map((pt) => pt.map((v) => v.toFixed(2)).join(",")).join(" ");
     return `<polygon points="${d}" fill="${fill}" stroke="${OUTLINE}" stroke-width="1.2" stroke-linejoin="round"${extra}/>`;
   }
-
+ 
   /** Top-down last-layer view: U face with the side stickers of the top layer around it. */
   function llSVG(state, kind, size) {
     const color = colorFn(state, kind);
@@ -285,7 +286,7 @@
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${size}" height="${size}" class="cube-diagram">${parts.join("")}</svg>`;
   }
-
+ 
   /** 3D-looking view of the U, F and R faces (for F2L cases). */
   function isoSVG(state, kind, size) {
     const color = colorFn(state, kind);
@@ -312,11 +313,61 @@
     const vb = `${(-w).toFixed(1)} ${(-3.1 * scale).toFixed(1)} ${(2 * w).toFixed(1)} ${(6.2 * scale).toFixed(1)}`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${size}" height="${size}" class="cube-diagram">${parts.join("")}</svg>`;
   }
-
+ 
+  // The four F2L slots: corner position, edge position, and the rotation that brings the slot to FR.
+  const SLOTS = [
+    { name: "FR", corner: [1, -1, 1], edge: [1, 0, 1], toFR: "" },
+    { name: "FL", corner: [-1, -1, 1], edge: [-1, 0, 1], toFR: "y'" },
+    { name: "BL", corner: [-1, -1, -1], edge: [-1, 0, -1], toFR: "y2" },
+    { name: "BR", corner: [1, -1, -1], edge: [1, 0, -1], toFR: "y" },
+  ];
+ 
+  /** Slots whose corner or edge is not solved. */
+  function unsolvedSlots(state) {
+    const idx = index(state);
+    const bad = [];
+    for (const slot of SLOTS) {
+      for (const p of [slot.corner, slot.edge]) {
+        const wrong = [0, 1, 2].some((k) => {
+          if (p[k] === 0) return false;
+          const n = [0, 0, 0]; n[k] = p[k];
+          return colorAt(idx, p, n) !== colorAt(idx, n, n);
+        });
+        if (wrong) { bad.push(slot); break; }
+      }
+    }
+    return bad;
+  }
+ 
+  /**
+   * If exactly one slot other than FR is unsolved, swap the side colours so that slot's
+   * pieces are shown in the front-right colours (the pieces themselves do not move).
+   */
+  function recolorToFR(state) {
+    const bad = unsolvedSlots(state);
+    if (bad.length !== 1 || !bad[0].toFR) return SLOTS[0];
+    const turned = apply(solved(), bad[0].toFR);
+    const idx = index(turned);
+    const map = {};
+    // After the rotation, face f's centre holds colour c: colour c belongs where f is.
+    for (const [f, n] of Object.entries(FACE_NORMALS)) map[colorAt(idx, n, n)] = f;
+    for (const st of state) st.c = map[st.c];
+    return bad[0];
+  }
+ 
+  /** The F2L slot ("FR", "FL", "BL" or "BR") that a case's algorithm solves. */
+  function caseSlot(info) {
+    let state;
+    try { state = caseState(info || {}); } catch (e) { state = null; }
+    if (!state) return "FR";
+    const bad = unsolvedSlots(state);
+    return bad.length === 1 ? bad[0].name : "FR";
+  }
+ 
   function placeholderSVG(size, text) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" class="cube-diagram"><rect x="8" y="8" width="84" height="84" rx="8" fill="#2a2c31" stroke="#44474e" stroke-dasharray="4 4"/><text x="50" y="57" text-anchor="middle" font-size="22" fill="#8a8f98" font-family="sans-serif">${text}</text></svg>`;
   }
-
+ 
   /**
    * Draw a case. info: {setup, alg, view}; kind: "f2l" | "oll" | "ll".
    */
@@ -325,17 +376,25 @@
     try { state = caseState(info || {}); } catch (e) { state = null; }
     if (!state) return placeholderSVG(size, "?");
     if (kind === "f2l") {
-      const r = VIEW_ROTATION[(info && info.view) || "FR"];
-      if (r) apply(state, r);
+      // Cases for another slot (e.g. a Four-Sided F2L alg for BL) are drawn like the
+      // usual front-right case: the pair is shown in green/orange, in the slot it goes to.
+      const slot = recolorToFR(state);
+      // Turn the whole cube so the case's slot moves to the chosen position
+      // (e.g. FL: orange face in front, the pair at the front-left slot).
+      // With no choice, the slot stays where the algorithm solves it.
+      const view = (info && info.view) || slot.name;
+      const turn = [slot.toFR, VIEW_ROTATION[view]].filter(Boolean).join(" ");
+      if (turn) apply(state, turn);
       return isoSVG(state, kind, size);
     }
     return llSVG(state, kind, size);
   }
-
+ 
   const api = {
     COLORS, parse, invert, moveCount, solved, apply, applyMoves, caseState,
-    f2lSolved, ollSolved, fullySolved, solvesCase, orientUp, diagram, placeholderSVG, index, colorAt,
+    f2lSolved, ollSolved, fullySolved, solvesCase, orientUp, caseSlot, diagram, placeholderSVG, index, colorAt,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Cube = api;
 })(typeof window !== "undefined" ? window : globalThis);
+ 

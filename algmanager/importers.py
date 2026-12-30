@@ -1,5 +1,5 @@
 """Reading algorithms from CSV, JSON, plain text and web pages, and writing exports."""
-
+ 
 import csv
 import io
 import json
@@ -7,38 +7,38 @@ import re
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
-
+ 
 from . import notation
-
+ 
 FIELDS = ["set", "group", "case", "alg", "main", "tags", "notes", "setup", "view"]
-
+ 
 HEADER_ALIASES = {
     "set": "set", "puzzle set": "set", "alg set": "set", "algset": "set", "method": "set",
     "group": "group", "subgroup": "group", "sub group": "group", "category": "group",
     "subset": "group", "class": "group", "classification": "group",
     "case": "case", "name": "case", "case name": "case", "id": "case",
     "alg": "alg", "algorithm": "alg", "algs": "alg", "solution": "alg", "moves": "alg",
-    "main": "main", "is main": "main", "main alg": "main", "favorite": "main", "favourite": "main",
+    "main": "main", "is main": "main", "main alg": "main", "learning": "main", "starred": "main", "star": "main", "favorite": "main", "favourite": "main",
     "tags": "tags", "tag": "tags", "labels": "tags",
     "notes": "notes", "note": "notes", "comment": "notes", "comments": "notes",
     "setup": "setup", "scramble": "setup", "setup moves": "setup",
     "view": "view",
 }
-
+ 
 # Text that looks like a case title, e.g. "F2L 12", "OLL 20", "ZBLL U 34", "Case 7", "Aa perm".
 CASE_TITLE_RE = re.compile(
     r"^(?:(?:F2L|AF2L|OLL|PLL|ZBLL|COLL|CMLL|ELL|CLS|VLS|WV|SV|OLLCP|1LLL|ZBLS|"
     r"Advanced F2L|Four[- ]Sided F2L|Case)\b[\s#:\-]*[A-Za-z]{0,3}[\s#:\-]*\d{1,4}[a-z]?"
     r"|[A-Z][a-z]?[- ]?[Pp]erm|[A-Z][a-z]? Perm)$"
 )
-
+ 
 USER_AGENT = "Mozilla/5.0 (Macintosh; cubing-alg-manager local importer)"
-
-
+ 
+ 
 class ImportProblem(ValueError):
     pass
-
-
+ 
+ 
 def _clean_row(row):
     out = {k: str(row.get(k) if row.get(k) is not None else "").strip() for k in FIELDS}
     if isinstance(row.get("tags"), list):
@@ -48,8 +48,8 @@ def _clean_row(row):
     out["alg"] = notation.tidy(out["alg"])
     out["valid"] = notation.is_valid(out["alg"])
     return out
-
-
+ 
+ 
 # ---------------- CSV ----------------
 def parse_csv(text):
     text = text.lstrip("﻿")
@@ -85,8 +85,8 @@ def parse_csv(text):
                 row[key] = r[i]
         out.append(_clean_row(row))
     return out
-
-
+ 
+ 
 # ---------------- JSON ----------------
 def db_to_rows(db):
     """Flatten a full database (our export format) into import rows."""
@@ -107,8 +107,8 @@ def db_to_rows(db):
             rows.append(_clean_row(dict(base, alg=a.get("alg", ""), main=bool(a.get("main")),
                                         tags=a.get("tags", []), notes=a.get("notes", ""))))
     return rows
-
-
+ 
+ 
 def parse_json(text):
     try:
         data = json.loads(text.lstrip("﻿"))
@@ -132,12 +132,12 @@ def parse_json(text):
                     rows.append(_clean_row(norm))
         return rows, []
     raise ImportProblem("JSON must be an exported database or a list of algorithm rows")
-
-
+ 
+ 
 # ---------------- plain text / HTML ----------------
 def extract_from_blocks(blocks):
     """blocks: list of (kind, text) where kind is 'heading' or 'text'.
-
+ 
     Returns import rows with case/group guessed from nearby titles."""
     rows, seen = [], set()
     case_name, group = "", ""
@@ -160,8 +160,8 @@ def extract_from_blocks(blocks):
             group = text
             case_name = ""
     return rows
-
-
+ 
+ 
 def parse_text(text):
     blocks = []
     for line in text.splitlines():
@@ -175,14 +175,14 @@ def parse_text(text):
     rows = extract_from_blocks(blocks)
     # If nothing had a title, give each alg a numbered placeholder case.
     return rows
-
-
+ 
+ 
 class _PageParser(HTMLParser):
     BLOCK_TAGS = {"p", "div", "li", "td", "th", "tr", "br", "span", "h1", "h2", "h3",
                   "h4", "h5", "h6", "section", "article", "a", "button", "label", "code", "pre"}
     HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
     SKIP = {"script", "style", "noscript", "svg", "head", "template"}
-
+ 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.blocks = []
@@ -191,14 +191,14 @@ class _PageParser(HTMLParser):
         self.skip_depth = 0
         self.title = ""
         self._in_title = False
-
+ 
     def _flush(self):
         text = "".join(self.buf).strip()
         self.buf = []
         if text:
             kind = "heading" if any(t in self.HEADINGS for t in self.stack) else "text"
             self.blocks.append((kind, text))
-
+ 
     def handle_starttag(self, tag, attrs):
         if tag == "title":
             self._in_title = True
@@ -212,7 +212,7 @@ class _PageParser(HTMLParser):
         for name, value in attrs:
             if value and ("alg" in name.lower()) and name.lower() not in ("align", "valign"):
                 self.blocks.append(("text", value))
-
+ 
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
@@ -224,23 +224,23 @@ class _PageParser(HTMLParser):
         if tag in self.stack:
             while self.stack and self.stack.pop() != tag:
                 pass
-
+ 
     def handle_data(self, data):
         if self._in_title:
             self.title += data
         if self.skip_depth:
             return
         self.buf.append(data)
-
-
+ 
+ 
 def parse_html(html):
     p = _PageParser()
     p.feed(html)
     p.close()
     p._flush()
     return extract_from_blocks(p.blocks), p.title.strip()
-
-
+ 
+ 
 def fetch_url(url, timeout=20):
     """Download a page (on the user's own computer) and pull algorithms from it."""
     url = (url or "").strip()
@@ -274,8 +274,8 @@ def fetch_url(url, timeout=20):
         rows, title = parse_html(text)
         return rows, title or url
     return parse_text(text), url
-
-
+ 
+ 
 # ---------------- export ----------------
 def export_csv(db):
     out = io.StringIO()
@@ -284,3 +284,4 @@ def export_csv(db):
     for row in db_to_rows(db):
         w.writerow([row[k] for k in FIELDS])
     return out.getvalue()
+ 

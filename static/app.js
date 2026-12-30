@@ -11,7 +11,7 @@
   // (see index.html in the project folder). Visitors can browse and export, not edit.
   const READ_ONLY = typeof window.ALG_DATA_URL === "string";
   if (READ_ONLY) document.body.classList.add("read-only");
-  const ui = { groupFilter: {}, importRows: null, importSource: "", importTab: "file", mainSet: "" };
+  const ui = { mainSelect: false, mainPicked: new Set(), groupFilter: {}, importRows: null, importSource: "", importTab: "file", mainSet: "", tempView: {} };
  
   // ---------------- helpers ----------------
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -71,11 +71,32 @@
   }
  
   const setById = (id) => db.sets.find((s) => s.id === id);
-  const casesOf = (setId) => db.cases.filter((c) => c.set === setId).sort(byOrder);
-  const mainAlg = (c) => c.algs.find((a) => a.main);
+  const SLOT_ORDER = ["FR", "FL", "BL", "BR"];
+  const fourSidedSet = (setId) => {
+    const set = setById(setId) || {};
+    return set.id === "4sf2l" || /four|4.?sided/i.test(set.name || "");
+  };
+  /** Four-Sided F2L is sorted by group (F2L 1, F2L 2, ... F2L 41), then FR, FL, BL, BR. */
+  const byFourSided = (a, b) => {
+    const slot = (c) => { const i = SLOT_ORDER.indexOf(String(c.name).trim().toUpperCase()); return i < 0 ? 99 : i; };
+    return naturalCompare(a.group || "~", b.group || "~") || slot(a) - slot(b) || byOrder(a, b);
+  };
+  const casesOf = (setId) => db.cases.filter((c) => c.set === setId).sort(fourSidedSet(setId) ? byFourSided : byOrder);
+  const mainAlg = (c) => c.algs.find((a) => a.main); // first starred (Learning) alg
+  const learningAlgs = (c) => c.algs.filter((a) => a.main);
   const refAlg = (c) => mainAlg(c) || c.algs[0];
   const kindOf = (c) => (setById(c.set) || {}).diagram || "ll";
-  const caseInfo = (c, alg) => ({ setup: c.setup, alg: alg || (refAlg(c) || {}).alg || "", view: c.view });
+  /**
+   * Four-Sided F2L: a case named FR, FL, BL or BR is always drawn with the pair in that slot.
+   * (The view buttons can still turn it for a quick look; that is not saved.)
+   */
+  const isFourSided = (c) => fourSidedSet(c.set);
+  const nameSlot = (c) => {
+    const n = String(c.name || "").trim().toUpperCase();
+    return isFourSided(c) && VIEWS[n] ? n : "";
+  };
+  const viewOf = (c) => ui.tempView[c.id] || nameSlot(c) || c.view || "";
+  const caseInfo = (c, alg) => ({ setup: c.setup, alg: alg || (refAlg(c) || {}).alg || "", view: viewOf(c) });
   const groupsOf = (setId) => {
     const g = [];
     for (const c of casesOf(setId)) if (c.group && !g.includes(c.group)) g.push(c.group);
@@ -134,7 +155,7 @@
       ${sets}
       ${READ_ONLY ? "" : '<button class="nav-item add" id="add-set">+ New set</button>'}
       <div class="nav-title">${READ_ONLY ? "Algorithms" : "My algorithms"}</div>
-      <a class="nav-item ${active("#/main")}" href="#/main"><span>★ ${READ_ONLY ? "Main algs" : "My main algs"}</span><span class="count">${mains}</span></a>
+      <a class="nav-item ${active("#/main")}" href="#/main"><span>★ ${"Learning"}</span><span class="count">${mains}</span></a>
       <div class="nav-title">Data</div>
       ${READ_ONLY ? "" : `<a class="nav-item ${active("#/import")}" href="#/import"><span>Import</span></a>`}
       <a class="nav-item ${active("#/export")}" href="#/export"><span>${READ_ONLY ? "Export" : "Export, publish &amp; backups"}</span></a>
@@ -199,7 +220,7 @@
       return `<a class="set-card" href="#/set/${esc(s.id)}">
         <div class="diagram">${sample ? diagram(sample, 90) : Cube.placeholderSVG(90, "")}</div>
         <div><div class="case-name">${esc(s.name)}</div>
-        <div class="muted">${cases.length} case${cases.length === 1 ? "" : "s"} · ${cases.filter(mainAlg).length} main</div></div></a>`;
+        <div class="muted">${cases.length} case${cases.length === 1 ? "" : "s"} · ${cases.filter(mainAlg).length} learning</div></div></a>`;
     }).join("");
     return `<div class="page-head"><h1>${READ_ONLY ? "3x3 algorithms" : "Your 3x3 algorithms"}</h1></div>
       ${total === 0 && !READ_ONLY ? `<div class="callout"><b>Welcome!</b> Your database is empty. Open a set on the left and press
@@ -261,9 +282,9 @@
             <datalist id="group-list">${groupsOf(sid).map((g) => `<option value="${esc(g)}">`).join("")}</datalist></label>
         </div>
         <label>Case name<input name="name" required value="${esc(c ? c.name : `${setName} ${nextNum}`)}"></label>
-        ${c ? "" : `<label>First algorithm <span class="hint">(optional, becomes your main alg)</span>
+        ${c ? "" : `<label>First algorithm <span class="hint">(optional, added to Learning)</span>
           <input name="alg" class="mono" placeholder="e.g. U R U' R'" autocomplete="off"><span class="validation" id="alg-valid"></span></label>`}
-        <label>Setup moves <span class="hint">(optional: moves that create the case from solved. Leave empty to draw the case from the main algorithm.)</span>
+        <label>Setup moves <span class="hint">(optional: moves that create the case from solved. Leave empty to draw the case from the first starred algorithm.)</span>
           <input name="setup" class="mono" value="${esc(c ? c.setup : "")}" autocomplete="off"></label>
         <label>Notes<textarea name="notes" rows="2">${esc(c ? c.notes : "")}</textarea></label>
         <div class="actions">
@@ -325,13 +346,13 @@
     const algRows = c.algs.map((a, k) => `
       <li class="alg-row ${a.main ? "is-main" : ""}" data-id="${a.id}">
         ${READ_ONLY
-          ? `<span class="star ${a.main ? "on" : ""}" title="${a.main ? "Main alg" : ""}">${a.main ? "★" : "☆"}</span>`
-          : `<button class="star ${a.main ? "on" : ""}" data-act="main" title="${a.main ? "This is your main alg (click to unmark)" : "Make this my main alg"}">${a.main ? "★" : "☆"}</button>`}
+          ? `<span class="star ${a.main ? "on" : ""}" title="${a.main ? "In Learning" : ""}">${a.main ? "★" : "☆"}</span>`
+          : `<button class="star ${a.main ? "on" : ""}" data-act="main" title="${a.main ? "In Learning (click to remove from Learning)" : "Add to Learning"}">${a.main ? "★" : "☆"}</button>`}
         <div class="alg-body">
           <div class="alg mono">${esc(a.alg)}</div>
           <div class="alg-meta">
             <span class="muted">${moveCountLabel(a.alg)}</span>
-            ${a.main ? '<span class="badge main">Main</span>' : ""}
+            ${a.main ? '<span class="badge main">Learning</span>' : ""}
             ${verifyBadge(c, a)}
             ${(a.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join("")}
           </div>
@@ -345,8 +366,8 @@
           <button class="icon-btn danger" data-act="delete" title="Delete">🗑</button>`}
         </div>
       </li>`).join("");
-    const views = s.diagram === "f2l" ? `<div class="view-picker" title="Which slot faces you in the picture">
-        ${Object.entries(VIEWS).map(([k, v]) => `<button class="chip ${c.view === k ? "on" : ""}" data-view="${k}" title="${v}">${k}</button>`).join("")}</div>` : "";
+    const views = s.diagram === "f2l" ? `<div class="view-picker" title="Turn the cube so the case's slot is at this position">
+        ${Object.entries(VIEWS).map(([k, v]) => `<button class="chip ${(viewOf(c) || Cube.caseSlot(caseInfo(c))) === k ? "on" : ""}" data-view="${k}" title="${v}">${k}</button>`).join("")}</div>` : "";
     return `
       <div class="crumbs"><a href="#/set/${esc(s.id)}">${esc(s.name)}</a>${c.group ? ` › <span>${esc(c.group)}</span>` : ""}</div>
       <div class="page-head">
@@ -361,7 +382,7 @@
         <div class="case-side">
           <div class="big-diagram">${diagram(c, 230)}</div>
           ${views}
-          <div class="muted small">${c.setup ? `Setup: <span class="mono">${esc(c.setup)}</span>` : refAlg(c) ? "Picture drawn from the " + (mainAlg(c) ? "main" : "first") + " algorithm." : ""}</div>
+          <div class="muted small">${c.setup ? `Setup: <span class="mono">${esc(c.setup)}</span>` : refAlg(c) ? "Picture drawn from the " + (mainAlg(c) ? "first starred" : "first") + " algorithm." : ""}</div>
           ${c.notes ? `<div class="case-notes">${esc(c.notes)}</div>` : ""}
         </div>
         <div class="case-algs">
@@ -378,7 +399,7 @@
               <input name="tags" placeholder="Tags, comma separated (optional)">
               <input name="notes" placeholder="Note (optional)">
             </div>
-            <label class="check"><input type="checkbox" name="main" ${c.algs.length ? "" : "checked"}> Make this my main alg</label>
+            <label class="check"><input type="checkbox" name="main" ${c.algs.length ? "" : "checked"}> Add to Learning</label>
           </form>`}
         </div>
       </div>`;
@@ -388,7 +409,7 @@
     const c = db.cases.find((x) => x.id === id);
     if (!c) return;
     if (READ_ONLY) {
-      $$("[data-view]").forEach((b) => b.addEventListener("click", () => { c.view = b.dataset.view; render(); }));
+      $$("[data-view]").forEach((b) => b.addEventListener("click", () => { ui.tempView[c.id] = b.dataset.view; render(); }));
       $$(".alg-row [data-act=copy]").forEach((b) => b.addEventListener("click", async () => {
         const a = c.algs.find((x) => x.id === b.closest(".alg-row").dataset.id);
         try { await navigator.clipboard.writeText(a.alg); toast("Copied"); } catch (err) { toast("Could not copy", true); }
@@ -396,7 +417,10 @@
       return;
     }
     $("#edit-case").addEventListener("click", () => caseDialog(c));
-    $$("[data-view]").forEach((b) => b.addEventListener("click", () => act(() => api("PATCH", "cases/" + c.id, { view: b.dataset.view }))));
+    $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
+      if (nameSlot(c)) { ui.tempView[c.id] = b.dataset.view; render(); return; } // named slot: just a quick look
+      act(() => api("PATCH", "cases/" + c.id, { view: b.dataset.view }));
+    }));
     const form = $("#add-alg");
     const input = $("input[name=alg]", form);
     input.addEventListener("input", () => {
@@ -422,7 +446,7 @@
       $$("[data-act]", row).forEach((b) => b.addEventListener("click", async () => {
         const path = `cases/${c.id}/algs/${a.id}`;
         switch (b.dataset.act) {
-          case "main": return act(() => api("PATCH", path, { main: !a.main }), a.main ? "Unmarked as main" : "Set as main alg");
+          case "main": return act(() => api("PATCH", path, { main: !a.main }), a.main ? "Removed from Learning" : "Added to Learning");
           case "up": return act(() => api("PATCH", path, { move: -1 }));
           case "down": return act(() => api("PATCH", path, { move: 1 }));
           case "copy":
@@ -461,13 +485,10 @@
     const filter = ui.mainSet;
     const opts = `<option value="">All sets</option>` + db.sets.map((s) => `<option value="${esc(s.id)}" ${filter === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("");
     let html = "";
-    const missing = []; // [set, [cases with algs but no main]]
     for (const s of db.sets) {
       if (filter && s.id !== filter) continue;
       const cases = casesOf(s.id);
       const withMain = cases.filter(mainAlg);
-      const noMain = cases.filter((c) => c.algs.length && !mainAlg(c));
-      if (noMain.length) missing.push([s, noMain]);
       if (!withMain.length) continue;
       const groups = groupsOf(s.id);
       const order = groups.concat(withMain.some((c) => !c.group) ? [""] : []);
@@ -476,27 +497,61 @@
         const list = withMain.filter((c) => (c.group || "") === g);
         if (!list.length) continue;
         if (groups.length) html += `<h3>${esc(g || "Ungrouped")}</h3>`;
-        html += `<div class="main-grid">${list.map((c) => `<a class="main-card" href="#/case/${c.id}">
+        html += `<div class="main-grid">${list.map((c) => `<a class="main-card${ui.mainSelect ? " selectable" : ""}${ui.mainPicked.has(c.id) ? " picked" : ""}" href="#/case/${c.id}" data-case="${c.id}">
+            ${ui.mainSelect ? `<input type="checkbox" class="pick" ${ui.mainPicked.has(c.id) ? "checked" : ""} tabindex="-1">` : ""}
             <div class="diagram">${diagram(c, 84)}</div>
-            <div><div class="case-name">${esc(c.name)}</div><div class="alg mono">${esc(mainAlg(c).alg)}</div></div></a>`).join("")}</div>`;
+            <div><div class="case-name">${esc(c.name)}</div>${learningAlgs(c).map((a) => `<div class="alg mono">${esc(a.alg)}</div>`).join("")}</div></a>`).join("")}</div>`;
       }
       html += `</section>`;
     }
-    return `<div class="page-head"><h1>★ ${READ_ONLY ? "Main algs" : "My main algs"}</h1>
+    return `<div class="page-head"><h1>★ ${"Learning"}</h1>
         <div class="head-actions">
           <select id="main-filter">${opts}</select>
+          ${READ_ONLY || !html ? "" : `<button class="btn" id="sel-toggle">${ui.mainSelect ? "Done" : "Select…"}</button>`}
           <button class="btn" id="copy-main">Copy as text</button>
           <button class="btn" onclick="window.print()">Print</button>
         </div></div>
-      ${missing.length && !READ_ONLY ? `<div class="callout no-main"><b>No main alg yet</b> <span class="muted">(open a case and press ☆ to choose one)</span>
-        ${missing.map(([s, list]) => `<div class="no-main-row"><a href="#/set/${esc(s.id)}"><b>${esc(s.name)}:</b></a>
-          ${list.map((c) => `<a class="pill link" href="#/case/${c.id}">${esc(c.name)}</a>`).join(" ")}</div>`).join("")}
-      </div>` : ""}
-      ${html || (READ_ONLY ? '<p class="muted">No main algs yet.</p>' : `<div class="callout">No main algs yet. Open any case and click the ☆ star next to the algorithm you use.</div>`)}`;
+      ${ui.mainSelect ? `<div class="callout select-bar"><span id="sel-count">${ui.mainPicked.size} selected</span>
+        <button class="btn" id="sel-all">Select all shown</button>
+        <button class="btn danger" id="sel-remove" ${ui.mainPicked.size ? "" : "disabled"}>Remove from Learning (unstar)</button>
+        <button class="btn" id="sel-cancel">Cancel</button></div>` : ""}
+      ${html || (READ_ONLY ? '<p class="muted">Nothing in Learning yet.</p>' : `<div class="callout">Nothing in Learning yet. Open any case and click the ☆ star next to each algorithm you want to learn.</div>`)}`;
   }
  
   function mountMain() {
-    $("#main-filter").addEventListener("change", (e) => { ui.mainSet = e.target.value; render(); });
+    $("#main-filter").addEventListener("change", (e) => { ui.mainSet = e.target.value; ui.mainPicked.clear(); render(); });
+    const tog = $("#sel-toggle");
+    if (tog) tog.addEventListener("click", () => { ui.mainSelect = !ui.mainSelect; ui.mainPicked.clear(); render(); });
+    if (ui.mainSelect) {
+      const keepScroll = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
+      for (const card of document.querySelectorAll(".main-card.selectable")) {
+        card.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = card.dataset.case;
+          ui.mainPicked.has(id) ? ui.mainPicked.delete(id) : ui.mainPicked.add(id);
+          keepScroll();
+        });
+      }
+      $("#sel-all").addEventListener("click", () => {
+        document.querySelectorAll(".main-card.selectable").forEach((c) => ui.mainPicked.add(c.dataset.case));
+        keepScroll();
+      });
+      $("#sel-cancel").addEventListener("click", () => { ui.mainSelect = false; ui.mainPicked.clear(); render(); });
+      $("#sel-remove").addEventListener("click", async () => {
+        const ids = [...ui.mainPicked];
+        if (!ids.length) return;
+        if (!confirm(`Remove ${ids.length} case(s) from Learning? Their stars will be cleared. The cases and algs stay in their sets.`)) return;
+        const n = ids.length;
+        await act(async () => {
+          for (const id of ids) {
+            const c = db.cases.find((x) => x.id === id);
+            for (const a of c ? learningAlgs(c) : []) await api("PATCH", `cases/${c.id}/algs/${a.id}`, { main: false });
+          }
+          ui.mainPicked.clear();
+          ui.mainSelect = false;
+        }, `Removed ${n} from Learning`);
+      });
+    }
     $("#copy-main").addEventListener("click", async () => {
       const lines = [];
       for (const s of db.sets) {
@@ -504,7 +559,7 @@
         const list = casesOf(s.id).filter(mainAlg);
         if (!list.length) continue;
         lines.push(`== ${s.name} ==`);
-        for (const c of list) lines.push(`${c.name}: ${mainAlg(c).alg}`);
+        for (const c of list) for (const a of learningAlgs(c)) lines.push(`${c.name}: ${a.alg}`);
         lines.push("");
       }
       try { await navigator.clipboard.writeText(lines.join("\n")); toast("Copied to clipboard"); } catch (e) { toast("Could not copy", true); }
@@ -586,11 +641,11 @@
       </div>
       <datalist id="set-names">${setNames.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
       <div class="table-wrap"><table class="preview">
-        <thead><tr><th></th><th>Set</th><th>Group</th><th>Case</th><th>Algorithm</th><th>Main</th><th>Tags</th><th></th></tr></thead>
+        <thead><tr><th></th><th>Set</th><th>Group</th><th>Case</th><th>Algorithm</th><th>Learning ★</th><th>Tags</th><th></th></tr></thead>
         <tbody>${rowHTML}</tbody></table></div>
       <p class="muted small">New sets and cases are created automatically. Algorithms already in a case are skipped. Rows with the same case name are
         grouped as alternatives of one case.</p>
-      <label class="check"><input type="checkbox" id="replace-main"> If a case already has a main alg, replace it with the imported main alg</label>
+      <label class="check"><input type="checkbox" id="replace-main"> If a case already has starred (Learning) algs, unstar them and keep only the imported stars</label>
       <div class="actions"><button class="btn" id="cancel-import">Cancel</button>
         <button class="btn primary" id="do-import">Import ${chosen} row${chosen === 1 ? "" : "s"}</button></div>
     </div>`;
@@ -737,7 +792,7 @@
             : `<a class="btn primary" href="/api/export.json" download>Download JSON (full backup)</a>
                <a class="btn" href="/api/export.csv" download>Download CSV (for Excel / Numbers / Google Sheets)</a>`}
         </div>
-        <p class="muted small">JSON keeps everything (sets, groups, main algs, notes, diagram settings)${READ_ONLY
+        <p class="muted small">JSON keeps everything (sets, groups, Learning stars, notes, diagram settings)${READ_ONLY
           ? ". Both files can be imported into your own copy of the Cubing Algorithm Manager (free, runs on your computer)."
           : " and can be imported back into this app. CSV is handy for editing in a spreadsheet and importing again."}</p>
       </div>`;
@@ -818,6 +873,7 @@
     const prev = $("#main").dataset.route;
     if (prev) scrollMemory[prev] = window.scrollY;
     $("#modal-root").innerHTML = "";
+    ui.tempView = {};
     render();
   });
   let searchTimer;
